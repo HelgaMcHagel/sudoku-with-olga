@@ -399,3 +399,39 @@ button { font: inherit; }
 /* YouTube channel link in the footer */
 .youtube-link { color:var(--sage); text-decoration:none; font-weight:600; }
 .youtube-link:hover { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+
+
+/* Footer navigation and YouTube brand icon */
+.lessons-link { color:var(--muted); text-decoration:none; }
+.lessons-link:hover { color:var(--sage); text-decoration:underline; text-underline-offset:3px; }
+.youtube-link { display:inline-flex; align-items:center; gap:7px; color:var(--sage); text-decoration:none; font-weight:600; }
+.youtube-link:hover { color:var(--ink); }
+.youtube-icon { width:20px; height:20px; flex:none; color:#b75e4d; }
+@media (max-width:800px) {
+  .site-footer { align-items:center; }
+}
+
+/* Sudoku lessons page */
+.lessons-page { max-width:1000px; }
+.lessons-header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 2px 18px; border-bottom:1px solid rgba(85,95,83,.18); }
+.lessons-header .brand { font-size:16px; }
+.back-link { color:var(--sage); font-size:13px; text-decoration:none; }
+.back-link:hover { text-decoration:underline; text-underline-offset:3px; }
+.lesson-intro { text-align:center; padding:48px 0 30px; }
+.lesson-intro h1 { margin:10px 0; color:var(--ink); font:500 clamp(32px,5vw,46px)/1.15 "Playfair Display",serif; }
+.lesson-intro p:last-child { margin:0; color:var(--muted); font-size:15px; }
+.lesson-card { display:flex; flex-direction:column; align-items:center; gap:20px; max-width:720px; margin:0 auto; padding:30px; border:1px solid rgba(85,95,83,.13); border-radius:17px; background:var(--card); box-shadow:var(--shadow); }
+.lesson-video { width:min(100%,360px); aspect-ratio:9/16; overflow:hidden; border-radius:12px; background:#e9e4da; }
+.lesson-video iframe { display:block; width:100%; height:100%; border:0; }
+.lesson-copy { max-width:520px; text-align:center; }
+.lesson-copy h2 { margin:0 0 8px; color:var(--ink); font:500 24px/1.3 "Playfair Display",serif; }
+.lesson-copy p { margin:0; color:var(--muted); font-size:14px; line-height:1.8; }
+.lesson-channel { display:inline-flex; align-items:center; gap:8px; margin-top:17px; color:var(--sage); font-size:13px; font-weight:600; text-decoration:none; }
+.lesson-channel:hover { color:var(--ink); }
+.lesson-channel .youtube-icon { width:21px; height:21px; }
+@media (max-width:560px) {
+  .lessons-page { padding-left:15px; padding-right:15px; }
+  .lesson-intro { padding:34px 0 23px; }
+  .lesson-card { padding:18px 14px; }
+  .lessons-header { align-items:flex-start; }
+}
