@@ -36,6 +36,27 @@
   const calendarNextButton = document.getElementById("calendar-next");
   const fullscreenButton = document.getElementById("fullscreen-button");
   const gameCard = document.querySelector(".game-card");
+
+  // Keep the selected appearance between visits.
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const dark = theme === "dark";
+    themeToggle.textContent = dark ? "☀ Light mode" : "☾ Dark mode";
+    themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    themeToggle.setAttribute("aria-pressed", String(dark));
+    if(themeMeta) themeMeta.setAttribute("content", dark ? "#211c20" : "#f5f1e8");
+  }
+  let savedTheme = "light";
+  try { savedTheme = localStorage.getItem("sudoku-with-olga-theme") || "light"; } catch(_) {}
+  applyTheme(savedTheme === "dark" ? "dark" : "light");
+  themeToggle.addEventListener("click", () => {
+    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(nextTheme);
+    try { localStorage.setItem("sudoku-with-olga-theme", nextTheme); } catch(_) {}
+  });
+
   let gameMode = "daily";
   const todayKey = (date=new Date()) => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
   const dateFromKey = key => { const [y,m,d]=key.split("-").map(Number); return new Date(y,m-1,d); };
