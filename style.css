@@ -535,15 +535,12 @@ html[data-theme="dark"] .cell.digit-flash { background:#59434e!important; color:
 }
 
 
-/* Make the 3x3 box boundaries clearly visible in dark mode */
-html[data-theme="dark"] .sudoku-board {
-  border:3px solid #d8aab8;
-}
+/* Give every 3x3 box boundary the same clear line weight in dark mode */
 html[data-theme="dark"] .cell:nth-child(3n):not(:nth-child(9n)) {
-  border-right:0 !important;
-  box-shadow:inset -4px 0 0 #d8aab8;
+  border-right:3px solid #d8aab8 !important;
+  box-shadow:none !important;
 }
 html[data-theme="dark"] .cell:nth-child(n+19):nth-child(-n+27),
 html[data-theme="dark"] .cell:nth-child(n+46):nth-child(-n+54) {
-  border-bottom:3px solid #d8aab8;
+  border-bottom:3px solid #d8aab8 !important;
 }
