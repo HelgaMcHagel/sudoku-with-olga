@@ -544,3 +544,10 @@ html[data-theme="dark"] .cell:nth-child(n+19):nth-child(-n+27),
 html[data-theme="dark"] .cell:nth-child(n+46):nth-child(-n+54) {
   border-bottom:3px solid #d8aab8 !important;
 }
+
+
+/* Lessons page follows the shared appearance preference */
+html[data-theme="dark"] .lesson-video { background:#211c20; }
+html[data-theme="dark"] .lesson-card { border-color:#4b3b43; }
+html[data-theme="dark"] .lessons-header { border-color:#51414a; }
+html[data-theme="dark"] .back-link { color:#d0a8b5; }
