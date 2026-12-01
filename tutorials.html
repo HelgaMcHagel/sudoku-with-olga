@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <script>try { if (localStorage.getItem("sudoku-with-olga-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (_) {}</script>
+  <title>Sudoku Tutorials — Puzzles with Olga</title>
+  <meta name="description" content="Explore relaxing full-puzzle sessions and short Sudoku strategy tutorials.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=17">
+</head>
+<body>
+  <main class="page-shell lessons-page">
+    <header class="lessons-header">
+      <a class="brand" href="index.html" aria-label="Sudoku with Olga home">
+        <span>Sudoku <i>with</i> Olga</span>
+      </a>
+      <div class="header-actions"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">☾ Dark mode</button><a class="back-link" href="tutorials.html">← Back to Tutorials</a></div>
+    </header>
+
+    <section class="lesson-intro">
+      <p class="eyebrow">LEARN AT YOUR OWN PACE</p>
+      <h1>Sudoku Tutorials</h1>
+      <p>Explore relaxing full-puzzle sessions and short Sudoku strategy tutorials.</p>
+    </section>
+
+
+    <section class="tutorial-choices" aria-label="Tutorial categories">
+      <a class="tutorial-choice" href="cozy-sessions.html">
+        <span class="tutorial-choice-kicker">RELAX AND SOLVE ALONG</span>
+        <h2>Cozy Sudoku Sessions</h2>
+        <p>Settle in and enjoy complete Easy and Medium Sudoku puzzles, with gentle explanations and a peaceful pace.</p>
+        <span class="tutorial-choice-link">Explore cozy sessions <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="tutorial-choice" href="sudoku-strategies.html">
+        <span class="tutorial-choice-kicker">LEARN A LITTLE TRICK</span>
+        <h2>Sudoku Strategies</h2>
+        <p>Discover simple solving techniques through short videos you can put into practice in your next puzzle.</p>
+        <span class="tutorial-choice-link">Explore strategies <span aria-hidden="true">→</span></span>
+      </a>
+    </section>
+
+    <footer class="site-footer">
+      <span>Sudoku with Olga</span>
+      <span>Made for slower moments <b>·</b> No ads, no rush.</span>
+      <a class="youtube-link" href="https://youtube.com/@puzzleswitholga" target="_blank" rel="noopener noreferrer" aria-label="Visit Puzzles with Olga on YouTube">
+        <svg class="youtube-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+        <span>Visit YouTube channel</span>
+      </a>
+    </footer>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const dark = theme === "dark";
+      themeToggle.textContent = dark ? "☀ Light mode" : "☾ Dark mode";
+      themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      if (themeMeta) themeMeta.setAttribute("content", dark ? "#211c20" : "#f5f1e8");
+    }
+    applyTheme(document.documentElement.dataset.theme || "light");
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+      try { localStorage.setItem("sudoku-with-olga-theme", nextTheme); } catch (_) {}
+    });
+  </script>
+
+</body>
+</html>
