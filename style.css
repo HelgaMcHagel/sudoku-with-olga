@@ -551,3 +551,16 @@ html[data-theme="dark"] .lesson-video { background:#211c20; }
 html[data-theme="dark"] .lesson-card { border-color:#4b3b43; }
 html[data-theme="dark"] .lessons-header { border-color:#51414a; }
 html[data-theme="dark"] .back-link { color:#d0a8b5; }
+
+
+/* Tutorials category landing page */
+.tutorial-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; max-width:860px; margin:12px auto 70px; }
+.tutorial-choice { display:flex; flex-direction:column; align-items:flex-start; min-height:245px; padding:30px; border:1px solid rgba(85,95,83,.13); border-radius:17px; background:var(--card); box-shadow:var(--shadow); color:inherit; text-decoration:none; transition:transform .18s ease,border-color .18s ease; }
+.tutorial-choice:hover { transform:translateY(-3px); border-color:var(--sage); }
+.tutorial-choice-kicker { color:var(--sage); font-size:10px; font-weight:700; letter-spacing:1.3px; }
+.tutorial-choice h2 { margin:18px 0 10px; color:var(--ink); font:500 clamp(23px,3vw,29px)/1.25 "Playfair Display",serif; }
+.tutorial-choice p { margin:0; color:var(--muted); font-size:14px; line-height:1.8; }
+.tutorial-choice-link { margin-top:auto; padding-top:25px; color:var(--sage); font-size:13px; font-weight:700; }
+html[data-theme="dark"] .tutorial-choice { border-color:#4b3b43; }
+html[data-theme="dark"] .tutorial-choice:hover { border-color:#bd9aa5; }
+@media (max-width:650px) { .tutorial-choices { grid-template-columns:1fr; gap:16px; margin-bottom:45px; } .tutorial-choice { min-height:205px; padding:23px; } }
