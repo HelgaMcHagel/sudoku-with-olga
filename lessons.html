@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f1e8">
+  <script>try { if (localStorage.getItem("sudoku-with-olga-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (_) {}</script>
   <title>Sudoku Lessons — Puzzles with Olga</title>
   <meta name="description" content="Enjoy cozy full Sudoku solutions and learn simple Sudoku strategies with Puzzles with Olga. Gentle explanations to help you solve with confidence.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
   <main class="page-shell lessons-page">
@@ -17,7 +18,7 @@
       <a class="brand" href="index.html" aria-label="Sudoku with Olga home">
         <span>Sudoku <i>with</i> Olga</span>
       </a>
-      <a class="back-link" href="index.html">← Back to the Sudoku game</a>
+      <div class="header-actions"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">☾ Dark mode</button><a class="back-link" href="index.html">← Back to the Sudoku game</a></div>
     </header>
 
     <section class="lesson-intro">
@@ -107,5 +108,25 @@
       </a>
     </footer>
   </main>
+
+  <script>
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const dark = theme === "dark";
+      themeToggle.textContent = dark ? "☀ Light mode" : "☾ Dark mode";
+      themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      if (themeMeta) themeMeta.setAttribute("content", dark ? "#211c20" : "#f5f1e8");
+    }
+    applyTheme(document.documentElement.dataset.theme || "light");
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+      try { localStorage.setItem("sudoku-with-olga-theme", nextTheme); } catch (_) {}
+    });
+  </script>
+
 </body>
 </html>
