@@ -564,3 +564,9 @@ html[data-theme="dark"] .back-link { color:#d0a8b5; }
 html[data-theme="dark"] .tutorial-choice { border-color:#4b3b43; }
 html[data-theme="dark"] .tutorial-choice:hover { border-color:#bd9aa5; }
 @media (max-width:650px) { .tutorial-choices { grid-template-columns:1fr; gap:16px; margin-bottom:45px; } .tutorial-choice { min-height:205px; padding:23px; } }
+
+
+/* Substack publication link in the footer */
+.substack-link { color:var(--sage); text-decoration:none; font-weight:600; }
+.substack-link:hover { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+html[data-theme="dark"] .substack-link { color:#d0a8b5; }
