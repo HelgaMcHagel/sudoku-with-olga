@@ -567,6 +567,7 @@ html[data-theme="dark"] .tutorial-choice:hover { border-color:#bd9aa5; }
 
 
 /* Substack publication link in the footer */
-.substack-link { color:var(--sage); text-decoration:none; font-weight:600; }
+.substack-link { display:inline-flex; align-items:center; gap:7px; color:var(--sage); text-decoration:none; font-weight:600; }
+.substack-icon { width:19px; height:19px; flex:none; color:#ff6719; }
 .substack-link:hover { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
 html[data-theme="dark"] .substack-link { color:#d0a8b5; }
